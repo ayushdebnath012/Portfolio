@@ -127,7 +127,7 @@ export default function Home() {
                   <span className="exp-period">{x.period}</span>
                 </div>
                 <p className="exp-advisor">
-                  {x.advisor} — {x.dept}
+                  {[x.advisor, x.dept].filter(Boolean).join(" — ")}
                 </p>
                 <ul className="exp-points">
                   {x.points.map((p, i) => (

@@ -7,9 +7,9 @@ export const profile = {
   role: "B.Tech (Hons.) Mechanical Engineering + M.Tech Manufacturing Science & Engineering",
   institute: "IIT Kharagpur",
   // Short line after the role in the hero — where you are right now.
-  headline: "Research intern at CMU & Stanford",
+  headline: "Research intern at Stanford",
   tagline:
-    "I work on making neural networks efficient, physically grounded and trustworthy — benchmarking video world models for robotics, spiking networks for 3D perception, neural operators for PDEs, and multimodal models for clinical and field diagnosis.",
+    "I work on making neural networks efficient, physically grounded and trustworthy — benchmarks for AI on engineering design, spiking networks for 3D perception, neural operators for PDEs, and multimodal models for clinical and field diagnosis.",
   email: "ayush.d@kgpian.iitkgp.ac.in",
   linkedin: "https://www.linkedin.com/in/ayush-debnath-142b73201/",
   github: "https://github.com/ayushdebnath012",
@@ -35,9 +35,9 @@ export const formConfig = {
 };
 
 export const researchInterests = [
-  "World Models & Robot Learning",
-  "Spiking Neural Networks",
   "Neural Operators & PINNs",
+  "Spiking Neural Networks",
+  "AI Evaluation & Benchmarks",
   "Vision–Language Models",
   "Federated Learning",
   "Efficient Inference",
@@ -46,7 +46,7 @@ export const researchInterests = [
 
 export const about = [
   `I'm a dual-degree student at IIT Kharagpur working across the boundary between machine learning and the physical sciences. Most of my research asks a version of the same question: how do we get neural networks to do more with less — less latency, less data, less private information leaving the device, or less disregard for the physics of the problem?`,
-  `Right now that means evaluating video world models for robot learning at CMU's Robotics Institute, training-free SVG generation with diffusion and vision–language models in Zico Kolter's group, and neural PDE solvers for elastic wave propagation at Stanford. Earlier this year I built Adaptive Spiking PointNet at Purdue — an anytime 3D point-cloud classifier that decides for itself how many temporal slices it needs — and OmniMed-FL, a multimodal federated learning framework for clinical diagnosis, was accepted at IEEE GLOBECOM 2026. I also co-authored CAD2Solve, a benchmark of how well AI models can model and simulate engineering designs, which was recommended for a poster at the AAAI 2027 EvalAIScientists workshop. My bachelor thesis took the applied route: a vision–language pipeline for crop stress detection that had to survive contact with real farms.`,
+  `Right now that means neural PDE solvers for elastic wave propagation at Stanford. Before that, at Carnegie Mellon, I co-authored CAD2Solve, a benchmark of how well AI models can model and simulate engineering designs, which was recommended for a poster at the AAAI 2027 EvalAIScientists workshop. At Purdue I worked on Active Spiking Perception, a 3D point-cloud recognition model that uses its own membrane potentials to decide where to look next and when to stop. My bachelor's thesis covered two projects: OmniMed-FL, a multimodal federated learning framework for clinical diagnosis accepted at IEEE GLOBECOM 2026, and a vision–language pipeline for diagnosing crop stress and disease.`,
 ];
 
 export const education = [
@@ -74,16 +74,32 @@ export const education = [
 export const experience = [
   {
     title: "Research Intern",
-    org: "Carnegie Mellon University",
-    advisor: "Mosam Dabhi, PhD · Prof. Simon Lucey · Prof. László Jeni",
-    dept: "Robotics Institute",
-    period: "Jul 2026 — Present",
+    org: "Stanford University",
+    advisor:
+      "Mentored by Divakar Vashisth, who conducted his PhD research under Prof. Tapan Mukerji",
+    dept: "",
+    period: "Dec 2026 — Present",
     current: true,
-    tags: ["Video World Models", "Robot Learning", "VLA Models", "Benchmarking"],
+    tags: ["PINNs", "Fourier Neural Operators", "Elastic Wave Propagation"],
     points: [
-      "Running reproducible evaluations of video world models across WorldBench, WorldArena and Omni-WorldBench, identifying gaps in physical-state estimation, causal consistency and downstream-task performance.",
-      "Building Python pipelines that validate benchmark data, compare model results, generate publication-ready figures and tables, and keep the analysis deterministic through automated tests.",
-      "Designing evaluation protocols for state-aware robotic policies — benchmarking world models, vision-language-action models and diffusion policies across physical-reasoning and control tasks.",
+      "Developing Physics-Informed Neural Networks (PINNs) and Fourier Neural Operators (FNOs) to solve the equations governing elastic wave propagation.",
+      "Compared the accuracy, stability and physical consistency of the learned solvers with those of finite-difference and finite-element methods.",
+      "Combined PDE residuals with initial and boundary conditions in the training loss to enforce physical constraints.",
+      "Tested FNOs as fast surrogate models for wave dynamics under varying initial and boundary conditions.",
+    ],
+  },
+  {
+    title: "Research Intern",
+    org: "Carnegie Mellon University",
+    advisor: "Mentored by Yash Savani, a PhD student advised by Prof. Zico Kolter",
+    dept: "School of Computer Science",
+    period: "Sep 2026 — Dec 2026",
+    current: false,
+    tags: ["Benchmarks", "CAD", "Finite Element Analysis", "AI Evaluation"],
+    points: [
+      "Co-authored a benchmark to test whether AI models can build CAD geometry and run finite element simulations.",
+      "Evaluated 14 AI models on 100 engineering tasks. The best model matched reference values within tolerance on 21 of 32 tasks.",
+      "Examined solver logs and found six faulty simulations that passed both numerical and file checks in controlled tests.",
     ],
   },
   {
@@ -95,44 +111,27 @@ export const experience = [
     current: false,
     tags: ["Spiking Neural Networks", "3D Point Clouds", "Anytime Inference", "PyTorch"],
     points: [
-      "Developed Adaptive Spiking PointNet (ASP) for energy-efficient 3D point-cloud recognition on ModelNet40, built on LIF neurons and temporal spiking computation.",
-      "Designed an active slice-selection mechanism for anytime inference that processes only 2.4 of 16 temporal slices on average while maintaining strong classification performance.",
-      "Reached 89.10% on ModelNet40 and 93.28% on ModelNet10, outperforming fixed-order baselines at a 24.5% mean firing rate.",
-      "Implemented surrogate-gradient training, cross-attention-based slice selection and firing-rate regularization to tune the accuracy–latency–energy trade-off.",
+      "Developed the Active Spiking Perception (ASP) model for energy-efficient 3D point cloud recognition.",
+      "Designed a policy that uses neurons' membrane potentials to select the next region of a point cloud and stops inference when the model reaches a confidence threshold.",
+      "Achieved 90.62% classification accuracy on ModelNet40 and 93.28% on ModelNet10.",
     ],
   },
   {
-    title: "Research Intern",
-    org: "Carnegie Mellon University",
-    advisor: "Prof. Zico Kolter",
-    dept: "School of Computer Science",
-    period: "Oct 2025 — Present",
-    current: true,
-    tags: ["Diffusion Models", "Vision–Language Models", "Vector Graphics", "DiffVG"],
+    title: "Bachelor's Thesis Project 1: OmniMed-FL",
+    org: "IIT Kharagpur",
+    advisor: "Prof. Sudip Misra",
+    dept: "Department of Computer Science and Engineering",
+    period: "Apr 2025 — Jun 2026",
+    current: false,
+    tags: ["Federated Learning", "Multimodal", "Explainability", "Clinical AI"],
     points: [
-      "Developed a training-free SVG generation and editing pipeline that uses pretrained diffusion models and frozen vision–language models to turn raster concepts into editable vector graphics.",
-      "Designed the DiffuSVG workflow: diffusion handles image-space generation, then a VLM extracts shapes, colours, positions and z-order to emit compact SVG markup.",
-      "Integrated CairoSVG, DiffVG, CLIP and DINO-based evaluation and refinement, enabling render–compare–refine iterations.",
-      "Achieved 92% valid SVG generation at roughly 3.5 elements per SVG, and documented the limitations on complex shapes.",
+      "Developed a federated learning model that combined medical images and clinical notes for diagnosis while keeping patient data at each participating site.",
+      "Achieved a macro-F1 score of 0.956 on non-IID data, retaining 99.1% of the centralized model's performance.",
+      "Added prediction explanations and evidence retrieval to help clinicians review the model's diagnoses.",
     ],
   },
   {
-    title: "Research Intern",
-    org: "Stanford University",
-    advisor: "Prof. Tapan Mukerji",
-    dept: "Department of Energy Resources Engineering",
-    period: "Dec 2025 — Present",
-    current: true,
-    tags: ["PINNs", "Fourier Neural Operators", "Geophysics"],
-    points: [
-      "Developing Physics-Informed Neural Networks (PINNs) and Fourier Neural Operators (FNOs) for elastic wave-propagation PDEs with governing physical constraints.",
-      "Benchmarking learning-based PDE solvers against finite-difference and finite-element methods on accuracy, stability and physical consistency.",
-      "Implemented physics-informed losses that combine governing-equation residuals with initial and boundary conditions to keep predictions physically valid.",
-      "Investigating FNO-based operator learning as a fast surrogate for wave dynamics across varying initial and boundary conditions.",
-    ],
-  },
-  {
-    title: "Bachelor Thesis Project",
+    title: "Bachelor's Thesis Project 2: Crop Stress and Disease Diagnosis",
     org: "IIT Kharagpur",
     advisor: "Prof. Sudip Misra",
     dept: "Department of Computer Science and Engineering",
@@ -140,10 +139,9 @@ export const experience = [
     current: false,
     tags: ["VLM", "LLM", "Flutter", "Firebase"],
     points: [
-      "Developed a multimodal crop-diagnosis framework combining VLMs, LLMs and agronomic metadata for automated crop-stress and disease assessment.",
-      "Designed a vision–language pipeline to extract semantic indicators — leaf discoloration, lesions, texture variations and other disease-related visual patterns.",
-      "Integrated an LLM reasoning module that fuses visual evidence with contextual and sensor information into interpretable diagnoses and actionable recommendations.",
-      "Built an end-to-end Flutter application on a Firebase backend for real-time image capture, inference and natural-language feedback.",
+      "Used a vision-language model to identify leaf discoloration, lesions and texture changes in crop images.",
+      "Combined these observations with sensor readings and agronomic data in a large language model to explain likely causes of crop stress and recommend actions.",
+      "Built a Flutter app with a Firebase backend for image capture, real-time diagnosis and feedback.",
     ],
   },
   {
@@ -390,6 +388,50 @@ export const publications = [
     ],
     // Paste URLs as they become available; each button appears only when set.
     links: { paper: "", code: "", slides: "", poster: "" },
+  },
+  {
+    id: "active-spiking-perception",
+    title:
+      "Active Spiking Perception: The Membrane Potential as a Belief State for Anytime 3D Point Cloud Recognition",
+    authors:
+      "Akarsh Jain, Arya Pawa, Ayush Debnath, Smera Rawal and Sayeed Shafayet Chowdhury",
+    venue: "arXiv:2608.19232",
+    venueLong: "arXiv",
+    track: "",
+    date: "Aug 2026",
+    status: "Preprint",
+    tags: [
+      "Spiking Neural Networks",
+      "3D Point Clouds",
+      "Anytime Inference",
+      "Energy-Efficient AI",
+    ],
+    summary: [
+      `Spiking networks for point clouds usually scan space in a fixed order that ignores the input. Active Spiking Perception (ASP) lets the network choose instead. It reads the membrane potential of its own leaky integrate-and-fire neurons as a running belief over the classes, uses that belief to select the next chunk of the point cloud, and exits early once its confidence margin is high enough.`,
+      `The selection policy is lightweight, adding about 2% to the backbone's parameters, and trains end to end. ASP reaches 90.62% on ModelNet40 and 93.28% on ModelNet10. That is 1.7 points below the strongest spiking baseline, which uses a larger backbone, but ASP adds an anytime interface with a certified exit rule.`,
+      `The same mechanism carries over to dense prediction on ShapeNetPart and S3DIS, and to a non-spiking transformer, so the policy isn't tied to spiking backbones.`,
+    ],
+    stats: [
+      { value: "90.62%", label: "accuracy on ModelNet40" },
+      { value: "93.28%", label: "accuracy on ModelNet10" },
+      { value: "~2%", label: "extra backbone parameters for the policy" },
+    ],
+    contributions: [
+      "A policy that uses the membrane potential to select which region of the point cloud to observe next.",
+      "A confidence-based early exit, with a proof that the exit rule attains distribution-free selective risk.",
+      "A proof that leaky integration is the recursive log-posterior update of a Bayesian filter.",
+    ],
+    results: [
+      "90.62% on ModelNet40 and 93.28% on ModelNet10.",
+      "83.21 instance mIoU on ShapeNetPart.",
+      "48.50 mIoU on S3DIS Area 5.",
+    ],
+    links: {
+      paper: "https://arxiv.org/abs/2608.19232",
+      code: "",
+      slides: "",
+      poster: "",
+    },
   },
 ];
 
