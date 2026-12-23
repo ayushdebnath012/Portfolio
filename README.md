@@ -29,7 +29,7 @@ The Publications page is built from two arrays in `data/profile.js`:
 `publications` (full cards: summary paragraphs, a stat strip, contributions,
 results) and `presentations` (compact cards for posters and talks). Each
 entry's `id` doubles as its anchor, so `/publications#omnimed-fl` deep-links
-to that paper — the OmniMed-FL project card on the home page uses this.
+to that paper — the CAD2Solve and OmniMed-FL project cards on the home page use this.
 
 `links` holds `paper` / `code` / `slides` / `poster` URLs; leave one `""` and
 its button is hidden. `authors` is hidden the same way until it's filled in.

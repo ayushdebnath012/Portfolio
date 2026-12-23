@@ -46,7 +46,7 @@ export const researchInterests = [
 
 export const about = [
   `I'm a dual-degree student at IIT Kharagpur working across the boundary between machine learning and the physical sciences. Most of my research asks a version of the same question: how do we get neural networks to do more with less — less latency, less data, less private information leaving the device, or less disregard for the physics of the problem?`,
-  `Right now that means evaluating video world models for robot learning at CMU's Robotics Institute, training-free SVG generation with diffusion and vision–language models in Zico Kolter's group, and neural PDE solvers for elastic wave propagation at Stanford. Earlier this year I built Adaptive Spiking PointNet at Purdue — an anytime 3D point-cloud classifier that decides for itself how many temporal slices it needs — and OmniMed-FL, a multimodal federated learning framework for clinical diagnosis, was accepted at IEEE GLOBECOM 2026. My bachelor thesis took the applied route: a vision–language pipeline for crop stress detection that had to survive contact with real farms.`,
+  `Right now that means evaluating video world models for robot learning at CMU's Robotics Institute, training-free SVG generation with diffusion and vision–language models in Zico Kolter's group, and neural PDE solvers for elastic wave propagation at Stanford. Earlier this year I built Adaptive Spiking PointNet at Purdue — an anytime 3D point-cloud classifier that decides for itself how many temporal slices it needs — and OmniMed-FL, a multimodal federated learning framework for clinical diagnosis, was accepted at IEEE GLOBECOM 2026. I also co-authored CAD2Solve, a benchmark of how well AI models can model and simulate engineering designs, which was recommended for a poster at the AAAI 2027 EvalAIScientists workshop. My bachelor thesis took the applied route: a vision–language pipeline for crop stress detection that had to survive contact with real farms.`,
 ];
 
 export const education = [
@@ -193,6 +193,18 @@ export const experience = [
 
 export const projects = [
   {
+    title: "CAD2Solve — A Benchmark for Modeling and Simulating Engineering Designs",
+    blurb:
+      "AAAI 2027 workshop paper (EvalAIScientists), recommended for a poster. 100 engineering tasks that test whether AI models can build a design in CAD and analyze it with finite elements.",
+    tags: ["Benchmarks", "CAD", "Finite Element Analysis", "AI Evaluation"],
+    link: { label: "Read the full write-up", href: "/publications#cad2solve" },
+    points: [
+      "Evaluated 14 AI models on 100 engineering tasks covering CAD construction and finite element analysis.",
+      "The best model matched reference values within tolerance on 21 of 32 tasks.",
+      "Used solver logs to identify six faulty simulations that passed both numerical and file checks in controlled tests.",
+    ],
+  },
+  {
     title: "OmniMed-FL — Multimodal Federated Learning for Clinical Diagnosis",
     blurb:
       "Accepted at IEEE GLOBECOM 2026 (SAC E-Health). A federated framework that fuses medical imaging with clinical text while patient data stays decentralized.",
@@ -294,6 +306,49 @@ export const highlights = [
 // Papers. Each entry becomes a full card on /publications; `id` is the anchor
 // (so /publications#omnimed-fl deep-links to it). Any link left "" is hidden.
 export const publications = [
+  {
+    id: "cad2solve",
+    title:
+      "CAD2Solve: A Benchmark for Modeling and Simulating Engineering Designs",
+    // TODO: paste the author list exactly as it appears on the paper
+    authors: "",
+    venue: "AAAI 2027",
+    venueLong: "AAAI Conference on Artificial Intelligence",
+    track: "EvalAIScientists Workshop",
+    date: "Dec 2026",
+    // Change to "Accepted — Poster" once the decision is final.
+    status: "Recommended for poster",
+    tags: [
+      "Benchmarks",
+      "CAD",
+      "Finite Element Analysis",
+      "AI Evaluation",
+      "Engineering Design",
+    ],
+    summary: [
+      `Engineering design runs on a loop: build the geometry in CAD, then simulate it, usually with finite element analysis, to see how it behaves. AI models are increasingly asked to take part in that loop, and a benchmark for them has to check both halves. It has to ask whether the model built the right part, and whether the simulation it set up actually means anything.`,
+      `CAD2Solve is a benchmark of 100 engineering tasks covering CAD construction and finite element analysis. We evaluated 14 AI models on it. The best model matched the reference values within tolerance on 21 of 32 tasks.`,
+      `Checking only the outputs isn't enough. In controlled tests, six faulty simulations passed both the numerical check and the file check, and the solver logs were what identified them. A number in the right range and a well-formed output file don't mean the simulation is correct.`,
+    ],
+    stats: [
+      { value: "100", label: "engineering tasks across CAD and FEA" },
+      { value: "14", label: "AI models evaluated" },
+      { value: "21 / 32", label: "tasks within tolerance for the best model" },
+      { value: "6", label: "faulty simulations caught through solver logs" },
+    ],
+    contributions: [
+      "A benchmark of 100 engineering tasks that covers both CAD construction and finite element analysis.",
+      "An evaluation of 14 AI models against reference values, scored within tolerance.",
+      "Solver-log checks that catch faulty simulations missed by numerical and file checks.",
+    ],
+    results: [
+      "The best model matched reference values within tolerance on 21 of 32 tasks.",
+      "Six faulty simulations passed both numerical and file checks in controlled tests and were identified from the solver logs.",
+      "The area chair recommended the paper for a poster presentation.",
+    ],
+    // Paste URLs as they become available; each button appears only when set.
+    links: { paper: "", code: "", slides: "", poster: "" },
+  },
   {
     id: "omnimed-fl",
     title:
