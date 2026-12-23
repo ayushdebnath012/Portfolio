@@ -149,7 +149,6 @@ points at the domain root and 404s on a project site).
 
 ## Still to fill in
 
-- `profile.linkedin` in `data/profile.js` — **currently a guessed URL, verify it.**
 - `profile.scholar` — an empty string hides that footer link.
 - `formConfig.accessKey` in `data/profile.js` — until it's set, Apply falls back
   to a mailto link.

@@ -11,8 +11,7 @@ export const profile = {
   tagline:
     "I work on making neural networks efficient, physically grounded and trustworthy — benchmarking video world models for robotics, spiking networks for 3D perception, neural operators for PDEs, and multimodal models for clinical and field diagnosis.",
   email: "ayush.d@kgpian.iitkgp.ac.in",
-  // TODO: paste your full LinkedIn URL here
-  linkedin: "https://www.linkedin.com/in/ayush-debnath/",
+  linkedin: "https://www.linkedin.com/in/ayush-debnath-142b73201/",
   github: "https://github.com/ayushdebnath012",
   // TODO: add if you want it shown; leave "" to hide the link
   scholar: "",
