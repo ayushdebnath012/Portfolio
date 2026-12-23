@@ -4,7 +4,7 @@ import { profile, publications, presentations } from "@/data/profile";
 export const metadata = {
   title: `Publications — ${profile.name}`,
   description:
-    "Papers and conference presentations, with a full write-up of each.",
+    "Papers and preprints, with a full write-up of each.",
 };
 
 function SectionHead({ num, title }) {
@@ -171,9 +171,9 @@ export default function PublicationsPage() {
     <>
       <header className="page-header">
         <div className="container">
-          <h1>Publications &amp; Conferences</h1>
+          <h1>Publications</h1>
           <p>
-            Papers and conference presentations from my research, each with a
+            Papers and preprints from my research, each with a
             longer write-up than a CV line allows. Preprints, code and slides
             are linked as they become available; for anything not yet public,{" "}
             <a href={`mailto:${profile.email}`} style={{ color: "var(--accent)" }}>
@@ -192,17 +192,6 @@ export default function PublicationsPage() {
               <Publication p={p} key={p.id} />
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section section-tight" id="talks">
-        <div className="container">
-          <SectionHead num="02" title="Conference Presentations" />
-          <div className="pub-list">
-            {presentations.map((p) => (
-              <Presentation p={p} key={p.id} />
-            ))}
-          </div>
           <p className="pub-foot">
             The research behind these is described on the{" "}
             <Link href="/#research" style={{ color: "var(--accent)" }}>
@@ -212,6 +201,19 @@ export default function PublicationsPage() {
           </p>
         </div>
       </section>
+
+      {presentations.length ? (
+      <section className="section section-tight" id="talks">
+        <div className="container">
+          <SectionHead num="02" title="Conference Presentations" />
+          <div className="pub-list">
+            {presentations.map((p) => (
+              <Presentation p={p} key={p.id} />
+            ))}
+          </div>
+        </div>
+      </section>
+      ) : null}
     </>
   );
 }

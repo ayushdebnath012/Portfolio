@@ -225,54 +225,6 @@ export const projects = [
       "Built the full stack on Next.js, FastAPI and PostgreSQL, with HR analytics dashboards, employee reports and automated workflows.",
     ],
   },
-  {
-    title: "Product Embeddings for Search Optimization",
-    blurb:
-      "Scraped and embedded 14k Amazon products across 5 categories, then benchmarked embedding models with a contrastive scoring metric.",
-    tags: ["BERT", "t-SNE", "BeautifulSoup4", "TensorFlow"],
-    points: [
-      "Scraped 14k products across 5 categories from Amazon using BeautifulSoup4.",
-      "Plotted quantitative distributions in box plots after removing IQR outliers.",
-      "Used the TensorFlow Embedding Projector for 3D PCA and t-SNE visualizations of the word embeddings.",
-      "Developed a contrastive metric on which BERT outperformed Skip-Gram and GloVe by 10–15%.",
-    ],
-  },
-  {
-    title: "Airline Delay Prediction",
-    blurb:
-      "Delay forecasting over 3M flight records, paired with a genetic algorithm that reschedules flights to minimize propagated delay.",
-    tags: ["XGBoost", "CNN-LSTM", "Genetic Algorithms", "AWS EC2"],
-    points: [
-      "Used XGBoost, ANN, LSTM and CNN-LSTM for delay prediction with temporal and categorical features.",
-      "Applied Pearson correlation, Kruskal–Wallis H-test, z-score, label encoding and IQR pruning on 3M records.",
-      "Implemented a genetic algorithm for flight rescheduling using selection, crossover and mutation.",
-      "Pulled data via API on AWS EC2 and added real-time weather with OpenCage; engineered season, traffic and time-of-day features.",
-    ],
-  },
-  {
-    title: "Mentorella — Mobile Application",
-    blurb:
-      "A Flutter app connecting JEE aspirants with mentors in real time, built on Firebase.",
-    tags: ["Flutter", "Firebase", "Cloud Functions", "REST"],
-    points: [
-      "Contributed to Mentorella, a Flutter app enabling real-time mentor–mentee connections for JEE aspirants.",
-      "Integrated Firebase Authentication, Cloud Firestore and FCM for login, NoSQL storage and push notifications.",
-      "Developed session notification logic using Firestore queries, Cloud Functions and a custom REST API.",
-      "Used Provider and GoRouter, and optimized Firestore streams for better performance and lower backend usage.",
-    ],
-  },
-  {
-    title: "Movie Platform",
-    blurb:
-      "A MERN movie discovery platform with vector and fuzzy search across title, plot and cast.",
-    tags: ["MERN", "MongoDB Atlas", "Vector Search", "Tailwind"],
-    points: [
-      "Built a scalable, responsive UI using React and Tailwind CSS.",
-      "Created the platform on the MERN stack with advanced language and genre filters.",
-      "Implemented vision search using OpenAI's model and MongoDB Atlas vector search.",
-      "Designed search by title, plot and cast using MongoDB fuzzy search, increasing search accuracy.",
-    ],
-  },
 ];
 
 // Awards only — papers and conference presentations live in `publications`
@@ -294,10 +246,6 @@ export const highlights = [
   {
     label: "WBJEE 2022 — Rank 318",
     detail: "Among 100,000 candidates in the state joint examination.",
-  },
-  {
-    label: "Atmadeep Young Scholars Award 2018",
-    detail: "Awarded by The Times of India; ranked among the top 20 students in the state.",
   },
 ];
 
@@ -435,26 +383,9 @@ export const publications = [
   },
 ];
 
-// Posters and talks. Shorter cards, same page.
-export const presentations = [
-  {
-    id: "casml-2024",
-    title: "Physics-Informed Neural Networks — research poster",
-    type: "Poster",
-    venue: "CASML 2024",
-    venueLong:
-      "International Conference on Applied AI and Scientific Machine Learning",
-    location: "IISc Bangalore",
-    date: "Dec 2024",
-    tags: ["PINNs", "Scientific Machine Learning"],
-    points: [
-      "Presented a research poster on Physics-Informed Neural Networks — embedding governing physical equations into the training of neural networks for scientific and engineering problems.",
-      "Attended the pre-conference workshop on Applied AI and Scientific Machine Learning, covering recent physics-informed and data-driven methods.",
-      "The groundwork for the later neural-PDE-solver work on elastic wave propagation at Stanford.",
-    ],
-    links: { poster: "" },
-  },
-];
+// Posters and talks. Shorter cards, same page; the section hides while empty.
+// Fields: id, title, type, venue, venueLong, location, date, tags, points, links.
+export const presentations = [];
 
 export const skills = [
   {
