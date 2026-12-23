@@ -69,6 +69,16 @@ export default function Home() {
             >
               LinkedIn
             </a>
+            {profile.github ? (
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="btn"
+              >
+                GitHub
+              </a>
+            ) : null}
           </div>
           <Chips items={researchInterests} />
         </div>
